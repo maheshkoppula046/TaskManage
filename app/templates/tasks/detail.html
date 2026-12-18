@@ -1,0 +1,81 @@
+
+{% extends "base.html" %}
+
+{% block title %}Task Details | TaskFlow{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <span class="eyebrow">TASK DETAILS</span>
+        <h1>View Task</h1>
+        <p>Review your task information.</p>
+    </div>
+
+    <a href="/tasks" class="btn btn-secondary">
+        ← Back to Dashboard
+    </a>
+</div>
+
+<div class="detail-card">
+
+    <div class="detail-top">
+        <div>
+            <span class="eyebrow">TASK #{{ task.title }}</span>
+            <h2>{{ task.title }}</h2>
+        </div>
+
+        {% if task.completed %}
+            <span class="status completed">Completed</span>
+        {% else %}
+            <span class="status pending">Pending</span>
+        {% endif %}
+    </div>
+
+    <div class="detail-divider"></div>
+
+
+
+    <div class="detail-item">
+        <label>Task ID</label>
+        <p>{{ task.title }}</p>
+    </div>
+    <div class="detail-item">
+        <label>Email</label>
+        <p>{{ task.email }}</p>
+    </div>
+
+    <div class="detail-item">
+        <label>Description</label>
+        <p>{{ task.description or "No description provided." }}</p>
+    </div>
+    <div class="detail-item">
+        <label>Work Note</label>
+        <p>{{ task.work_note or "No work note provided." }}</p>
+    </div>
+
+    <div class="detail-item">
+        <label>Completion Status</label>
+
+        <p>
+            {{ "Completed" if task.completed else "Pending" }}
+        </p>
+    </div>
+
+    <div class="form-actions">
+
+        <a href="/tasks/{{ task.id }}/edit"
+           class="btn btn-primary">
+            Edit Task
+        </a>
+
+        <a href="/tasks/{{ task.id }}/delete"
+           class="btn btn-danger">
+            Delete Task
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

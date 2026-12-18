@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}HPE CR Tracker{% endblock %}
+    </title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', path='/css/style.css') }}">
+
+    {% block extra_css %}{% endblock %}
+
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="main-header">
+
+        <div class="header-container">
+
+            <!-- Logo -->
+            <div class="brand">
+
+                <div class="brand-icon">
+                    <img
+                        src="https://hpe.service-now.com/9fd1fc0897d26e10f0dc3d2ef053af85.iix"
+                        alt="HPE Logo"
+                        class="hpe-logo"
+                    >
+                </div>
+
+                <span> CR Tracker</span>
+
+            </div>
+
+            <!-- Navigation -->
+            <nav class="navbar">
+
+                <ul>
+
+                    <li>
+                        <a href="/tasks"
+                           class="{% if request.url.path == '/tasks' %}active{% endif %}">
+                            Dashboard
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="/tasks/create"
+                           class="{% if request.url.path == '/tasks/create' %}active{% endif %}">
+                            Create Task
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/notes"
+                           class="{% if request.url.path == '/notes' %}active{% endif %}">
+                            Notes
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+            <!-- Header Right -->
+            <div class="header-right">
+
+                <span class="system-name">
+                    Task Management
+                </span>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= BODY ================= -->
+
+    <main class="main-content">
+
+        <div class="page-container">
+
+            {% block content %}
+            {% endblock %}
+
+        </div>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="main-footer">
+
+        <div class="footer-container">
+
+            <p>
+                © 2026 HPE CR Tracker.
+                All rights reserved.
+            </p>
+
+            <p>
+                Developed using FastAPI and Python
+            </p>
+
+        </div>
+
+    </footer>
+
+    {% block extra_js %}{% endblock %}
+<script src="{{ url_for('static', path='/css/style.js') }}" defer></script>
+
+
+</body>
+
+</html>

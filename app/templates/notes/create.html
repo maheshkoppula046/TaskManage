@@ -1,0 +1,106 @@
+
+{% extends "base.html" %}
+
+{% block title %}Create Future Note{% endblock %}
+
+{% block content %}
+
+<div class="page-container">
+
+    <div class="page-header">
+        <div>
+            <span class="eyebrow">PERSONAL KNOWLEDGE</span>
+            <h1>Create Future Note</h1>
+            <p>Save your important thoughts and ideas.</p>
+        </div>
+
+        <a href="/notes" class="btn btn-secondary">
+            Back to Notes
+        </a>
+    </div>
+
+    <div class="form-card">
+
+        <div class="form-heading">
+            <h2>Note Information</h2>
+            <p>Enter the details of your new note.</p>
+        </div>
+
+        <form action="/notes/create" method="POST">
+
+            <div class="form-group">
+                <label for="title">
+                    Note Title <span>*</span>
+                </label>
+
+                <input
+                    type="text"
+                    id="title"
+                    name="title"
+                    placeholder="Enter note title"
+                    maxlength="150"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="content">
+                    Note Content <span>*</span>
+                </label>
+
+                <textarea
+                    id="content"
+                    name="content"
+                    rows="8"
+                    placeholder="Write your important points here..."
+                    required
+                ></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="category">Category</label>
+
+                <input
+                    type="text"
+                    id="category"
+                    name="category"
+                    value="General"
+                    maxlength="50"
+                    placeholder="e.g. Personal, Learning, Work"
+                >
+            </div>
+
+            <div class="form-group checkbox-group">
+
+                <input
+                    type="checkbox"
+                    id="is_important"
+                    name="is_important"
+                    value="true"
+                >
+
+                <label for="is_important">
+                    Mark as Important
+                </label>
+
+            </div>
+
+            <div class="form-actions">
+
+                <button type="submit" class="btn btn-primary">
+                    Save Note
+                </button>
+
+                <a href="/notes" class="btn btn-secondary">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

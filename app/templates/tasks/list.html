@@ -1,0 +1,209 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | HPE CR Tracker{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <span class="eyebrow">OVERVIEW</span>
+        <h1>Task Dashboard</h1>
+        <p>Manage and track all your tasks in one place.</p>
+    </div>
+
+    <a href="/tasks/create" class="btn btn-primary">
+        + Create Task
+    </a>
+</div>
+
+
+<!-- Statistics -->
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <span>Total Tasks</span>
+        <h2>{{ all_tasks|length }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <span>Completed</span>
+        <h2>{{ all_tasks|selectattr("completed")|list|length }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <span>Pending</span>
+        <h2>{{ all_tasks|rejectattr("completed")|list|length }}</h2>
+    </div>
+
+</div>
+
+
+<!-- Task Table -->
+
+<div class="content-card">
+
+    <div class="card-heading">
+
+        <div>
+            <h2>All Tasks</h2>
+            <p>View and manage your tasks</p>
+        </div>
+
+    </div>
+
+
+    <!-- Status Filter -->
+
+    <div class="filter-section">
+
+        <form action="/tasks" method="GET" class="filter-form">
+
+            <label for="status">Filter by Status:</label>
+
+            <select name="status" id="status">
+
+                <option value="all"
+                    {% if selected_status == "all" %}selected{% endif %}>
+                    All Tasks
+                </option>
+
+                <option value="completed"
+                    {% if selected_status == "completed" %}selected{% endif %}>
+                    Completed
+                </option>
+
+                <option value="pending"
+                    {% if selected_status == "pending" %}selected{% endif %}>
+                    Pending
+                </option>
+
+            </select>
+
+            <button type="submit" class="btn btn-primary">
+                Apply Filter
+            </button>
+
+            <a href="/tasks" class="btn btn-secondary">
+                Reset
+            </a>
+
+        </form>
+
+        <p class="filter-count">
+            Showing {{ tasks|length }} task(s)
+        </p>
+
+    </div>
+
+
+    {% if tasks %}
+
+    <div class="table-wrapper">
+
+        <table class="task-table">
+
+            <thead>
+                <tr>
+                    
+                    <th>Task ID</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for task in tasks %}
+
+                <tr>
+
+                    
+
+                    <td class="task-title">
+                        {{ task.title }}
+                    </td>
+                    <td class="task-title">
+                        {{ task.email }}
+                    </td>
+
+                    <td>
+                        {{ task.description or "No description" }}
+                    </td>
+
+                    <td>
+
+                        {% if task.completed %}
+
+                            <span class="status completed">
+                                Completed
+                            </span>
+
+                        {% else %}
+
+                            <span class="status pending">
+                                Pending
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        <div class="action-buttons">
+
+                            <a href="/tasks/{{ task.id }}"
+                               class="action-btn view-btn">
+                                View
+                            </a>
+
+                            <a href="/tasks/{{ task.id }}/edit"
+                               class="action-btn edit-btn">
+                                Edit
+                            </a>
+
+                            <a href="/tasks/{{ task.id }}/delete"
+                               class="action-btn delete-btn">
+                                Delete
+                            </a>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-state">
+
+        <div class="empty-icon">▦</div>
+
+        <h3>No tasks found</h3>
+
+        <p>
+            There are no tasks matching the selected status.
+        </p>
+
+        <a href="/tasks" class="btn btn-primary">
+            View All Tasks
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

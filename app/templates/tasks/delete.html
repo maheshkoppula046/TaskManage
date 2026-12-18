@@ -1,0 +1,51 @@
+
+{% extends "base.html" %}
+
+{% block title %}Delete Task | TaskFlow{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <span class="eyebrow">TASK MANAGEMENT</span>
+        <h1>Delete Task</h1>
+        <p>Review before permanently deleting this task.</p>
+    </div>
+</div>
+
+<div class="delete-card">
+
+    <div class="delete-icon">!</div>
+
+    <h2>Are you sure?</h2>
+
+    <p>
+        You are about to delete the following task.
+        This action cannot be undone.
+    </p>
+
+    <div class="delete-task-info">
+
+        <label>Task ID</label>
+        <h3>{{ task.title }}</h3>
+    </div>
+
+    <form action="/tasks/{{ task.id }}/delete" method="POST">
+
+        <div class="form-actions">
+
+            <button type="submit" class="btn btn-danger">
+                Yes, Delete Task
+            </button>
+
+            <a href="/tasks" class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

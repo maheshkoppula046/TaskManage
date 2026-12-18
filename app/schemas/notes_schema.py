@@ -1,0 +1,31 @@
+
+from pydantic import BaseModel, ConfigDict
+from datetime import datetime
+from typing import Optional
+
+
+class FutureNoteCreate(BaseModel):
+    title: str
+    content: str
+    category: str = "General"
+    is_important: bool = False
+
+
+class FutureNoteUpdate(BaseModel):
+    title: Optional[str] = None
+    content: Optional[str] = None
+    category: Optional[str] = None
+    is_important: Optional[bool] = None
+
+
+class FutureNoteResponse(BaseModel):
+    id: int
+    title: str
+    content: str
+    category: str
+    is_important: bool
+    is_archived: bool
+    created_at: datetime
+    updated_at: datetime
+
+    model_config = ConfigDict(from_attributes=True)

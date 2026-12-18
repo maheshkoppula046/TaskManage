@@ -1,0 +1,98 @@
+
+{% extends "base.html" %}
+
+{% block title %}View Future Note{% endblock %}
+
+{% block content %}
+
+<div class="page-container">
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div>
+            <span class="eyebrow">PERSONAL KNOWLEDGE</span>
+            <h1>Note Details</h1>
+            <p>View your saved note information.</p>
+        </div>
+
+        <a href="/notes" class="btn btn-secondary">
+            Back to Notes
+        </a>
+    </div>
+
+    <!-- Note Details -->
+    <div class="detail-card">
+
+        <div class="detail-top">
+            <h2>{{ note.title }}</h2>
+
+            {% if note.is_important %}
+                <span class="status completed">
+                    Important
+                </span>
+            {% else %}
+                <span class="status pending">
+                    Normal
+                </span>
+            {% endif %}
+        </div>
+
+        <div class="detail-divider"></div>
+
+        <div class="detail-item">
+            <label>Category</label>
+            <p>{{ note.category }}</p>
+        </div>
+
+        <div class="detail-item">
+            <label>Note Content</label>
+            <p style="white-space: pre-wrap;">{{ note.content }}</p>
+        </div>
+
+        <div class="detail-item">
+            <label>Status</label>
+
+            {% if note.is_archived %}
+                <span class="status pending">Archived</span>
+            {% else %}
+                <span class="status completed">Active</span>
+            {% endif %}
+        </div>
+
+        <div class="detail-item">
+            <label>Created At</label>
+            <p>{{ note.created_at.strftime('%d-%m-%Y %I:%M %p') }}</p>
+        </div>
+
+        <div class="detail-item">
+            <label>Last Updated</label>
+            <p>{{ note.updated_at.strftime('%d-%m-%Y %I:%M %p') }}</p>
+        </div>
+
+        <div class="detail-divider"></div>
+
+        <!-- Action Buttons -->
+        <div class="form-actions">
+
+            <a href="/notes/{{ note.id }}/edit"
+               class="btn btn-primary">
+                Edit Note
+            </a>
+
+            <a href="/notes/{{ note.id }}/delete"
+               class="btn btn-danger">
+                Delete Note
+            </a>
+
+            <a href="/notes"
+               class="btn btn-secondary">
+                Back
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

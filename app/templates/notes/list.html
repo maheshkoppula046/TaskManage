@@ -1,0 +1,132 @@
+
+{% extends "base.html" %}
+
+{% block title %}Future Notes{% endblock %}
+
+{% block content %}
+
+<div class="page-container">
+
+    <div class="page-header">
+        <div>
+            <span class="eyebrow">PERSONAL KNOWLEDGE</span>
+            <h1>Future Notes</h1>
+            <p>Store important ideas, reminders and future plans.</p>
+        </div>
+
+        <a href="/notes/create" class="btn btn-primary">
+            + Create Note
+        </a>
+    </div>
+
+    <div class="content-card">
+
+        <div class="card-heading">
+            <h2>My Notes</h2>
+            <p>{{ notes|length }} notes available</p>
+        </div>
+
+        {% if notes %}
+
+        <div class="table-wrapper">
+            <table class="task-table">
+
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Priority</th>
+                        <!-- <th>Status</th> -->
+                        <th>Created At</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for note in notes %}
+
+                    <tr>
+                        <td class="task-title">
+                            {{ note.title }}
+                        </td>
+
+                        <td>{{ note.category }}</td>
+
+                        <td>
+                            {% if note.is_important %}
+                                <span class="status completed">
+                                    Important
+                                </span>
+                            {% else %}
+                                <span class="status pending">
+                                    Normal
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <!-- <td>
+                            {% if note.is_archived %}
+                                <span class="status pending">
+                                    Archived
+                                </span>
+                            {% else %}
+                                <span class="status completed">
+                                    Active
+                                </span>
+                            {% endif %}
+                        </td> -->
+
+                        <td>
+                            {{ note.created_at.strftime('%d-%m-%Y') }}
+                        </td>
+
+                        <td>
+                            <div class="action-buttons">
+                                <a href="/notes/{{ note.id }}/details"
+                                    class="action-btn view-btn">
+                                        View
+                                </a>
+
+                                <a href="/notes/{{ note.id }}/edit"
+                                   class="action-btn edit-btn">
+                                    Edit
+                                </a>
+
+                                <a href="/notes/{{ note.id }}/delete"
+                                   class="action-btn delete-btn">
+                                    Delete
+                                </a>
+
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+        </div>
+
+        {% else %}
+
+        <div class="empty-state">
+            <div class="empty-icon">📝</div>
+
+            <h3>No Notes Available</h3>
+
+            <p>Start saving your important ideas and future plans.</p>
+
+            <a href="/notes/create" class="btn btn-primary">
+                Create Your First Note
+            </a>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

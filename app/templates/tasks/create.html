@@ -1,0 +1,89 @@
+
+{% extends "base.html" %}
+
+{% block title %}Create Task | TaskFlow{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <span class="eyebrow">TASK MANAGEMENT</span>
+        <h1>Create New Task</h1>
+        <p>Add a new activity to your workspace.</p>
+    </div>
+</div>
+
+<div class="form-card form-card--wide">
+
+    <div class="form-heading">
+        <h2>Task Information</h2>
+        <p>Enter the details below to create your task.</p>
+    </div>
+
+    <form action="/tasks/create" method="POST">
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="title">Task Title <span>*</span></label>
+                <input type="text" id="title" name="title"
+                    placeholder="Enter task title" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Requester Email <span>*</span></label>
+                <input type="email" id="email" name="email"
+                    placeholder="Enter requester email" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="description">Description</label>
+
+            <textarea
+                id="description"
+                name="description"
+                rows="5"
+                placeholder="Enter task description..."
+            ></textarea>
+        </div>
+        <div class="form-group">
+            <label for="description">Work Note</label>
+
+            <textarea
+                id="work_note"
+                name="work_note"
+                rows="3"
+                placeholder="Enter task Work Note..."
+            ></textarea>
+        </div>
+
+        <div class="form-group checkbox-group">
+            <input
+                type="checkbox"
+                id="completed"
+                name="completed"
+                value="true"
+            >
+
+            <label for="completed">
+                Mark this task as completed
+            </label>
+        </div>
+
+        <div class="form-actions">
+
+            <button type="submit" class="btn btn-primary">
+                Create Task
+            </button>
+
+            <a href="/tasks" class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}
