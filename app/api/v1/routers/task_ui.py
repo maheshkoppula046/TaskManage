@@ -11,6 +11,7 @@ router = APIRouter(tags=["Task UI"])
 
 
 # 1. Display all tasks
+@router.get("/")
 @router.get("/tasks")
 def task_dashboard(
     request: Request,
